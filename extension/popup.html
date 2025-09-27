@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API-VEDA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="government-logos">
+                    <img src="g20.png" alt="G20 India 2023" class="gov-logo g20-logo">
+                    <img src="ayush.png" alt="Ministry of Ayush" class="gov-logo ayush-logo">
+                    <img src="health.png" alt="National Health Mission" class="gov-logo health-logo">
+                </div>
+                <div class="extension-title">
+                    <h1>API-VEDA</h1>
+                    <p class="subtitle">Traditional Medicine to ICD-11 Mapping</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Traditional Term Input -->
+        <div class="section">
+            <label for="traditionalTerm" class="label">Traditional Medical Term</label>
+            <input type="text" id="traditionalTerm" placeholder="Enter traditional medical term (e.g., सिरदर्द, जोड़ों का दर्द)" class="input">
+            <button id="convertBtn" class="btn btn-primary">
+                <span class="btn-icon">🔍</span>
+                Convert to ICD-11
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Converting to ICD-11...</p>
+        </div>
+
+        <!-- ICD-11 Results -->
+        <div id="resultsSection" class="section hidden">
+            <h3>ICD-11 Results</h3>
+            <div id="resultsContainer">
+                <!-- Results will be populated here -->
+            </div>
+            <div class="actions">
+                <button id="sendToDashboardBtn" class="btn btn-secondary">
+                    <span class="btn-icon">📤</span>
+                    Send to Dashboard
+                </button>
+                <button id="generateReportBtn" class="btn btn-success">
+                    <span class="btn-icon">📋</span>
+                    Generate FHIR Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Communication Status -->
+        <div id="statusSection" class="section hidden">
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+
+        <!-- Recent Terms -->
+        <div class="section">
+            <h3>Recent Terms</h3>
+            <div id="recentTerms" class="recent-terms">
+                <!-- Recent terms will be populated here -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>API-VEDA Extension v1.0</p>
+            <p class="gov-partnership">In partnership with Government of India</p>
+            <div class="connection-status">
+                <span id="connectionIndicator" class="status-dot offline"></span>
+                <span id="connectionText">Checking connection...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "API-VEDA",
+  "version": "1.0.0",
+  "description": "Traditional Medicine to ICD-11 Mapping Tool - API-VEDA Extension",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api-veda-kjax.onrender.com/*",
+    "http://localhost:*/*",
+    "file://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "API-VEDA - Traditional Medicine Converter"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html", "popup.js", "styles.css", "g20.png", "ayush.png", "health.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
